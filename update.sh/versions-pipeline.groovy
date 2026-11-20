@@ -117,7 +117,7 @@ node {
 
 		def versions = sh(
 			script: '''
-				jq -r 'keys[]' versions.json
+				jq -r 'keys_unsorted[]' versions.json
 			''',
 			returnStdout: true,
 		).tokenize()
