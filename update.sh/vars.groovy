@@ -48,7 +48,13 @@ def rawReposData = [
 	['python', [:]],
 	['rabbitmq', [:]],
 	['redmine', [:]],
-	['ruby', [:]],
+	['ruby', [
+		// https://github.com/docker-library/ruby/pull/538#issuecomment-7529204522
+		// https://github.com/docker-library/official-images/issues/22616
+		'pipeline-script': 'update.sh/legacy-pipeline.groovy',
+		'update-script': 'true',
+		// (we only need the bot to create our update branches - bumps will be applied by upstream)
+	]],
 	['tomcat', [:]],
 	['wordpress', [:]],
 
