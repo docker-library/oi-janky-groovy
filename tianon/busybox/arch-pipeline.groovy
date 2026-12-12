@@ -121,8 +121,17 @@ node(vars.node(env.ACT_ON_ARCH, env.ACT_ON_IMAGE)) {
 						exit
 					fi
 
+					v="$(basename "$variant")" # "uclibc", "glibc", etc
+
+					case "$ACT_ON_ARCH/$v" in
+						riscv64/uclibc)
+							echo >&2 "skipping $variant on $ACT_ON_ARCH -- too heavy / takes too long to build"
+							rm -rf "$variant/$BASHBREW_ARCH"
+							exit
+							;;
+					esac
+
 					if ! ./build.sh "$variant"; then
-						v="$(basename "$variant")" # "uclibc", "glibc", etc
 						case "$ACT_ON_ARCH/$v" in
 							# expected failures (missing toolchain support, etc)
 							ppc64le/uclibc | s390x/uclibc)
