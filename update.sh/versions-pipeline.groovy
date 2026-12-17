@@ -301,11 +301,7 @@ node {
 						> "$BASHBREW_LIBRARY/$repo"
 				)
 
-				naughty="$(
-					oi/naughty-from.sh "$repo"
-					oi/naughty-constraints.sh "$repo"
-				)"
-				[ -z "$naughty" ]
+				# (no need to check for "naughty" FROM / constraints here -- the "Validate" stage already did that for this exact library content, and a failure there aborts the build before we ever get here)
 
 				date="$(git -C repo log -1 --format='format:%aD')"
 				export GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date"
